@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/hnr-selectivity-seed-100-sigma-0.5.json"
+exit 0
+export check PASS
+

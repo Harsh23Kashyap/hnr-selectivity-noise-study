@@ -1,0 +1,90 @@
+:root {
+  --page: #f3f5f3;
+  --raised: #ffffff;
+  --text: #1d2729;
+  --muted: #4b5a5c;
+  --line: #7d8c8b;
+  --hair: rgb(29 39 41 / 0.12);
+  --accent: #5c4427;
+  --noisy: #3f6b7a;
+  --band: rgb(92 68 39 / 0.10);
+  --head: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", sans-serif;
+  --body: "Iowan Old Style", Charter, Georgia, serif;
+  --mono: Menlo, "SF Mono", Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111a1b;
+    --raised: #182426;
+    --text: #e3ebe9;
+    --muted: #a6b5b3;
+    --line: #6b8285;
+    --hair: rgb(227 235 233 / 0.14);
+    --accent: #d2ab7f;
+    --noisy: #8fc1cf;
+    --band: rgb(210 171 127 / 0.14);
+  }
+}
+
+body { background: var(--page); color: var(--text); font-family: var(--body); font-size: 1rem; line-height: 1.6; }
+::selection { background: var(--band); }
+main, footer { max-width: 76rem; margin: 0 auto; padding: 0 clamp(12px, 4vw, 24px); }
+main { padding-top: 32px; min-height: 100vh; }
+h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.2; margin: 0 0 0.5rem; }
+h1 { font-size: 2rem; max-width: 22ch; }
+h2 { font-size: 1.5625rem; margin-top: 3rem; }
+h2.small, h3 { font-size: 1.25rem; margin-top: 1.5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.875rem; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.small-text { font-size: 0.875rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { background: var(--raised); color: var(--text); border: 1px solid var(--line); }
+
+.first { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); align-items: start; }
+.lead .lede { font-size: 1.125rem; }
+.claim { max-width: 68ch; }
+.cid { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+
+.inspector { background: var(--raised); border: 1px solid var(--hair); border-radius: 8px; padding: clamp(12px, 3vw, 24px); }
+.inspector h2 { margin-top: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.controls label { display: grid; gap: 0.25rem; font-family: var(--head); }
+select { background: var(--page); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.75rem; font-family: var(--mono); }
+
+table.queue { width: 100%; min-width: 30rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.queue th, .queue td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.queue thead th { font-family: var(--head); font-weight: 500; color: var(--muted); }
+.queue td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.ticket th { border-left: 4px solid var(--line); }
+.ticket-hnr th { border-left-color: var(--accent); }
+.pname { font-family: var(--mono); font-weight: 500; display: block; }
+.result { margin-top: 1rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+button { background: var(--raised); color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 0 1rem; cursor: pointer; font-family: var(--head); }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--raised); border-color: var(--accent); }
+button[hidden], span[hidden] { display: none; }
+
+.band figure { margin: 0; }
+#chart { width: 100%; min-width: 36rem; height: auto; display: block; }
+#chart .grid { stroke: var(--hair); stroke-width: 1; }
+#chart .tick { fill: var(--muted); font-family: var(--mono); font-size: 12px; }
+#chart .link { stroke: var(--line); stroke-width: 1.5; }
+#chart .exact { fill: var(--accent); }
+#chart .noisy { fill: var(--raised); stroke: var(--noisy); stroke-width: 2; }
+#chart .sel { fill: var(--band); }
+figcaption { color: var(--muted); font-size: 0.875rem; max-width: 68ch; margin-top: 0.5rem; }
+
+.halves { display: grid; gap: 0 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+.halves > section { border-top: 1px solid var(--hair); margin-top: 3rem; }
+
+.disclosures details { border-top: 1px solid var(--hair); padding: 0.5rem 0; }
+.disclosures summary { font-family: var(--head); font-size: 1.125rem; cursor: pointer; display: flex; align-items: center; }
+.disclosures details p { margin-top: 0.75rem; }
+
+footer { border-top: 1px solid var(--hair); margin-top: 3rem; padding-top: 1.5rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.875rem; }
+#error { padding: 1.5rem 0; }

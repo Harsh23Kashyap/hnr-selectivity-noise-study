@@ -1,0 +1,54 @@
+{
+  "paper": {
+    "title": "Algorithms and Metrics for Processing Multiple Heterogeneous Continuous Queries",
+    "version": "DOI 10.1145/1331904.1331909 (ACM TODS 33(1), Article 5, 2008), author-hosted PDF",
+    "url": "https://labrinidis.com/assets/pdf/papers/2008/tods2008-dsms-scheduling.pdf",
+    "pdf_sha256": "8e3b045e3e2764fdb18a9cbd1109a97ddfd7235264e541192e409db5b86b1ce9"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 System Model",
+    "3 Average-Case Performance (3.1 to 3.5, Table I, Example 1, Table II)",
+    "4 Average-Case vs. Worst-Case Performance (4.1 to 4.3)",
+    "8 Evaluation Testbed (Table III)",
+    "9.1 Performance under Different Metrics (9.1.1 to 9.1.11)",
+    "11 Conclusions and Future Work (first page)"
+  ],
+  "pages_total": 44,
+  "pages_read": 25,
+  "pages_skimmed": 19,
+  "pages_read_list": "1-13, 23-32, 41-42",
+  "pages_skimmed_list": "14-22 (Sections 5 to 7: multi-stream queries, implementation, operator sharing), 33-40 (Section 9.2 onward and Section 10 related work), 43-44 (references)",
+  "figures_total": 30,
+  "figures_inspected": [
+    "Fig. 6 Avg. slowdown vs. system load (page 25, as image)",
+    "Fig. 11 l2 norm of slowdowns vs. system load (page 28, as image)",
+    "Fig. 12 l2 norm of response times vs. system load (page 28, as image)",
+    "Table II Results of Example 1 (page 10, text)",
+    "Table III Simulation Parameters (page 25, as image)"
+  ],
+  "code": {
+    "repo": "none released; reimplementation planned",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {
+      "path": "Sections 5 to 7",
+      "reason": "multi-stream joins, clustering implementation and operator sharing are outside the reproduced single-stream result"
+    },
+    {
+      "path": "Figures 7 to 10, 13 to 19 and 20 to 30",
+      "reason": "7 to 10 and 13 to 19 read as text claims only; 20 to 30 sit on skimmed pages"
+    }
+  ],
+  "open_questions": [
+    "Section 9.2 onward (BSD implementation overhead, shared operators, memory) was skimmed; nothing is claimed from it.",
+    "How the paper maps the LBL-PKT-4 TCP, UDP and other files to one stream is not stated; which file was used is unknown.",
+    "Preemption granularity: Section 6 describes scheduling points at operator or query level; the express read did not cover which level Figure 6 uses.",
+    "Simulation length behind Figure 6 is not given beyond the trace being one hour; Figures 14 to 17 show 1e8 to 4e8 microseconds."
+  ]
+}

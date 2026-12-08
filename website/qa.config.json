@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["hnr-selectivity-prefs"],
+  "colorSchemes": ["light", "dark"],
+  "steps": [
+    {"name": "choose seed 107", "actions": [{"select": ["#seed", "107"]}], "expect": [{"text": ["#result", "^Seed 107: HNR gain over SRPT"]}]},
+    {"name": "compare with sigma 1.0", "actions": [{"select": ["#sigma", "1.0"]}], "expect": [{"text": ["#noisy-head", "sigma 1.0"]}, {"text": ["#chart-sigma", "1.0"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details[open] .claim"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

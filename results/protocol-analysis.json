@@ -1,0 +1,14 @@
+{
+ "n_seeds": 20,
+ "gain_sigma0_mean": 0.39292150590533853,
+ "gain_sigma05_mean": 0.1441066518263777,
+ "retained_ratio_mean": 0.35828486805089776,
+ "retained_ratio_ci95": [
+  0.30549091087750396,
+  0.40759033997826527
+ ],
+ "reversed_seeds": 0,
+ "mechanism_spearman_tau_vs_gain": 0.3488721804511278,
+ "paper_ordering_seeds": 20,
+ "verdict": "supported: less than half of the gain retained"
+}

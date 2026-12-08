@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/launch_protocol.py; then cd . && environment/.venv/bin/python scripts/analyze_protocol.py",
+ "started": "2026-12-05T22:00:33+0530",
+ "finished": "2026-12-05T22:21:25+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/protocol-run/rows.json",
+  "results/protocol-run/progress.jsonl",
+  "results/protocol-analysis.json",
+  "results/logs/protocol-run.log",
+  "results/receipts/protocol-run.json.gz"
+ ],
+ "receipts": 1,
+ "note": "started is the launch time; the job waited in the heavy-lock queue behind other jobs, and the simulation itself took 174.7 s per the receipt"
+}

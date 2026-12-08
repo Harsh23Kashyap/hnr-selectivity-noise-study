@@ -1,0 +1,12 @@
+{
+ "n_seeds": 20,
+ "retained_ratio_sigma0.25_mean": 0.8311145009625747,
+ "retained_ratio_sigma1.0_mean": -1.5176191648145703,
+ "hr_gain_sigma0.5_mean": -0.3856632541904056,
+ "hr_gain_sigma0_mean": 0.29329059870096974,
+ "hnr_below_hr_sigma0.5_seeds": 20,
+ "hnr_worse_than_srpt_sigma1.0_seeds": 20,
+ "hr_worse_than_srpt_sigma0.5_seeds": 20,
+ "srpt_identical_across_sigma_seeds": 20,
+ "note": "SRPT ignores selectivity, so sigma 0.25 and 1.0 compare against SRPT at sigma 0 (SRPT runs only at sigma 0 and 0.5)"
+}

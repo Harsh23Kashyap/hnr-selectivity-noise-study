@@ -1,0 +1,188 @@
+{
+ "validator": "validate/validate_protocol.py",
+ "inputs": {
+  "results/protocol-run/rows.json": "c8f9e69e3022cc29216c161c2c894ae9d91f523cfd9bb1baf2607147098e864a",
+  "results/protocol-run/progress.jsonl": "b36cb7a9d2009dc13a1d09ce5324827926391ee75bc6a3784b14f03257e57e55",
+  "results/protocol-analysis.json": "3d872081d89e1bf22e967846534e1b6825657f23ba81da46c97efddbff2216fb",
+  "PROTOCOL.md": "c8571bf98e2a38395dbcf4b779e5f4f3d00d9bef71b689adfd740e92684ff86b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "header matches protocol",
+   "ok": true,
+   "detail": "500 queries, 1500 arrivals, load 0.7"
+  },
+  {
+   "name": "row count",
+   "ok": true,
+   "detail": "160 of 160 expected rows"
+  },
+  {
+   "name": "membership: every (seed, sigma, policy) exactly once",
+   "ok": true,
+   "detail": "160 distinct keys; seeds [100]..[119]"
+  },
+  {
+   "name": "order: rows in runner order (seed, sigma, policy)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl equals rows.json row for row",
+   "ok": true,
+   "detail": "160 progress lines vs 160 rows"
+  },
+  {
+   "name": "all metrics finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: avg_slowdown >= 1 (response cannot beat ideal processing time)",
+   "ok": true,
+   "detail": "min 81.04"
+  },
+  {
+   "name": "identity: max_slowdown >= avg_slowdown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: l2_slowdown >= max_slowdown (sqrt of sum of squares bounds the max)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: outputs positive integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hnr_tau identical across policies within (seed, sigma)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hnr_tau = 1 at sigma 0 and within [-1, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count n_seeds",
+   "ok": true,
+   "detail": "recomputed 20, reported 20"
+  },
+  {
+   "name": "count reversed_seeds",
+   "ok": true,
+   "detail": "recomputed 0, reported 0"
+  },
+  {
+   "name": "count paper_ordering_seeds",
+   "ok": true,
+   "detail": "recomputed 20, reported 20"
+  },
+  {
+   "name": "value gain_sigma0_mean",
+   "ok": true,
+   "detail": "recomputed 0.392921505905, reported 0.392921505905"
+  },
+  {
+   "name": "value gain_sigma05_mean",
+   "ok": true,
+   "detail": "recomputed 0.144106651826, reported 0.144106651826"
+  },
+  {
+   "name": "value retained_ratio_mean",
+   "ok": true,
+   "detail": "recomputed 0.358284868051, reported 0.358284868051"
+  },
+  {
+   "name": "value mechanism_spearman_tau_vs_gain",
+   "ok": true,
+   "detail": "recomputed 0.348872180451, reported 0.348872180451"
+  },
+  {
+   "name": "bootstrap CI within 0.01 of reported",
+   "ok": true,
+   "detail": "recomputed [0.3070, 0.4078], reported [0.3055, 0.4076]"
+  },
+  {
+   "name": "verdict",
+   "ok": true,
+   "detail": "recomputed supported, reported 'supported: less than half of the gain retained'"
+  },
+  {
+   "name": "sanity requirement (>= 18 of 20 seeds keep the paper ordering)",
+   "ok": true,
+   "detail": "20 of 20"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rows in both files",
+   "rejected": true,
+   "failed_checks": [
+    "order: rows in runner order (seed, sigma, policy)"
+   ]
+  },
+  {
+   "name": "score change: HNR sigma 0.5 slowdown x0.9 on seed 107 in both files",
+   "rejected": true,
+   "failed_checks": [
+    "value gain_sigma05_mean",
+    "value retained_ratio_mean",
+    "value mechanism_spearman_tau_vs_gain",
+    "bootstrap CI within 0.01 of reported"
+   ]
+  },
+  {
+   "name": "membership change: seed 119 relabelled as dev seed 3 in both files",
+   "rejected": true,
+   "failed_checks": [
+    "membership: every (seed, sigma, policy) exactly once",
+    "order: rows in runner order (seed, sigma, policy)",
+    "recompute primary endpoint"
+   ]
+  },
+  {
+   "name": "label flip: HNR and SRPT swapped at sigma 0.5 on seed 112 in both files",
+   "rejected": true,
+   "failed_checks": [
+    "order: rows in runner order (seed, sigma, policy)",
+    "count reversed_seeds",
+    "value gain_sigma05_mean",
+    "value retained_ratio_mean",
+    "value mechanism_spearman_tau_vs_gain",
+    "bootstrap CI within 0.01 of reported"
+   ]
+  },
+  {
+   "name": "membership change: last row dropped from both files",
+   "rejected": true,
+   "failed_checks": [
+    "row count",
+    "membership: every (seed, sigma, policy) exactly once",
+    "order: rows in runner order (seed, sigma, policy)",
+    "recompute primary endpoint"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.35828486805089776,
+  "n_seeds": 20,
+  "gain_sigma0_mean": 0.3929215059053385,
+  "gain_sigma05_mean": 0.1441066518263777,
+  "retained_ratio_mean": 0.35828486805089776,
+  "retained_ratio_ci95": [
+   0.30698976434435626,
+   0.4078461161323722
+  ],
+  "reversed_seeds": 0,
+  "paper_ordering_seeds": 20,
+  "mechanism_spearman_tau_vs_gain": 0.34887218045112783,
+  "verdict": "supported"
+ },
+ "notes": "Slowdown is the paper's response time over ideal processing time; rows.json holds per-run averages, so the endpoint is recomputed from avg_slowdown, not from per-tuple times. Bootstrap uses Python random seeded 0, not the producer's generator, so its bounds are compared within 0.01."
+}

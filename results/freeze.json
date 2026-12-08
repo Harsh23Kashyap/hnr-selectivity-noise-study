@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T21:59:36+0530",
+ "files": {
+  "PROTOCOL.md": "c8571bf98e2a38395dbcf4b779e5f4f3d00d9bef71b689adfd740e92684ff86b",
+  "environment/pyproject.toml": "470dfd399123ec1d6b741345f7b0494b883ba2c6aace4cf8279868b07abc614b",
+  "environment/uv.lock": "9063060d42c3de3e0d8361ca2e16f8629e536519a1d3451e2b8b56d753c0c042",
+  "scripts/analyze_protocol.py": "af472895976439c0840042ae978097b2695d905fa40991f7bdc7d11bb90b7f5d",
+  "scripts/launch_protocol.py": "1b326a747f51b63d3e2a8b474b48041989a0c3373b52dc4337b69568121fab7b",
+  "scripts/run_protocol.py": "9d773c1a1e4efb6c76b00d53279e64234f19713bdbfa00bca111b9e91cecb12c",
+  "src/sched_sim.py": "276dc5f74f0ccff304dde4d360d1058015cd5cf7fd70aae56d695ce3174e4db5",
+  "tests/test_runners.py": "e80aa3bee4162e395f6dca8d19f286c02c7da19f60c46bf49cc7b406d6baf87c",
+  "tests/test_sched_sim.py": "4a4ced5a14acb61cd9c10d57531ed138f706c53a81d6a06fb9cb445007221dec"
+ }
+}
