@@ -1,5 +1,7 @@
 # Stream scheduling under noisy selectivity estimates
 
+[Study website](https://harsh23kashyap.github.io/hnr-selectivity-noise-study/)
+
 An independent study of Sharaf, Chrysanthis, Labrinidis and Pruhs, "Algorithms and Metrics for Processing Multiple Heterogeneous Continuous Queries", ACM TODS 2008. HNR, one of the paper's policies, orders operator queues by query selectivity and cost. This study asks how much of HNR's lead over SRPT survives when the selectivity estimates are wrong.
 
 ## Finding
