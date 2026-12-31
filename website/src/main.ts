@@ -229,11 +229,14 @@ function render(data: StudyData): void {
   });
 }
 
-async function start(): Promise<void> {
+const retry = document.querySelector<HTMLButtonElement>("#retry")!;
+
+async function start(retrying = false): Promise<void> {
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   status.hidden = false;
   status.setAttribute("aria-busy", "true");
   status.textContent = "Loading saved results";
-  errorBox.hidden = true;
+  if (!retrying) errorBox.hidden = true;
   try {
     const data = await loadData();
     render(data);
@@ -242,14 +245,26 @@ async function start(): Promise<void> {
     status.setAttribute("aria-busy", "false");
     status.textContent = "Saved results loaded";
     status.hidden = true;
+    // A keyboard retry should resume at the study, unless the reader moved focus.
+    const focusResults = document.activeElement === retry;
+    errorBox.hidden = true;
+    if (focusResults) {
+      const heading = document.querySelector<HTMLElement>("h1")!;
+      heading.tabIndex = -1;
+      heading.focus();
+    }
   } catch {
     app.hidden = true;
     app.innerHTML = "";
     status.setAttribute("aria-busy", "false");
     status.textContent = "";
     errorBox.hidden = false;
+  } finally {
+    retry.removeAttribute("aria-disabled");
   }
 }
 
-document.querySelector("#retry")!.addEventListener("click", () => void start());
+retry.addEventListener("click", () => {
+  if (retry.getAttribute("aria-disabled") !== "true") void start(true);
+});
 void start();
