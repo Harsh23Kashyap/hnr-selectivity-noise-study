@@ -42,13 +42,14 @@ function shell(data: StudyData, seeds: SeedRecord[]): string {
 <div class="first">
   <section class="lead" aria-labelledby="question">
     <h1 id="question">Does HNR keep its lead over SRPT when selectivity estimates are wrong?</h1>
+          <p><a href="#inspector" class="opening-jump">Compare a saved seed</a></p>
     <p class="lede">HNR ranks operator queues by how many tuples they emit per unit of work, divided by the query's ideal processing time. The paper assumed the scheduler knows every selectivity exactly. We gave it estimates with log-normal error and measured how much of its reduction in average slowdown over SRPT was left.</p>
     <h2 class="small">Finding at sigma 0.5, load 0.7</h2>
     ${C("C1")}
     <h2 class="small">Control at sigma 0 and sigma 0.5</h2>
     ${C("C5")}
   </section>
-  <section class="inspector" id="inspector" aria-labelledby="inspector-title">
+  <section class="inspector" id="inspector" tabindex="-1" aria-labelledby="inspector-title">
     <h2 id="inspector-title">Inspect one seed at load 0.7</h2>
     <p class="muted">A saved evaluation seed from the sealed run. Pick a seed and a noise level; the rows compare each policy's average slowdown with exact estimates against the noisy ones.</p>
     <div class="controls">
